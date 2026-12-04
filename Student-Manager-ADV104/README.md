@@ -1,3 +1,7 @@
+# Student Manager WS101 — V5.5 Targeted UI Refinement
+
+**Already on V5.4?** No SQL import is required. See `docs/V55_UI_PATCH.md` for the six-file patch, changes and test status. The database remains V5.4.
+
 # Student Manager WS101 — V5.4 Database Consolidation
 
 **For existing V5.3 installations:** See `docs/V54_DATABASE.md` before migrating. Export a complete SQL backup, stop the old application, restore a copy into a separate test database, then import `database/upgrade_v54.sql` **once** on that copy. Set the V5.4 `config/database.php` to the test database. Only upgrade the real database after the test checks pass. Keep your old V5.3 source and pre-upgrade SQL together as your rollback pair. The upgrade changes the schema, so V5.3 and earlier must not write to it.
@@ -28,3 +32,6 @@ Role dashboards, term filters, grouped collapsible sidebar, breadcrumbs, respons
 
 ## Verification and remaining work
 PHP syntax and JS syntax were checked. Existing logic tests plus V5 calculation tests pass. No MySQL/MariaDB server or PDO MySQL driver was available in the editing environment; the V5 migration, authenticated CRUD/CSV workflows, UI rendering and concurrency have not been tested against a live database. See `docs/V5_TEST_CASES.md` and `docs/V5_ROADMAP.md`. Do not treat the application as ready for actual academic records until the migration, security and role tests pass on a backup. See `docs/DATABASE_V5.md` for historical additions and `docs/V54_DATABASE.md` for the current structure and verification. The previous version test files are historical reference; no actual results are fabricated.
+
+## V5.6 UI simplification
+See [V5.6 change log](docs/V56_UI_CHANGELOG.md). No database upgrade is required from V5.5.

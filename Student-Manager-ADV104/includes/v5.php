@@ -37,9 +37,10 @@ function locked_enrollments(int $class,string $period): array {
 }
 
 // Read only the current roster page for interactive score/attendance forms.
-function roster_page(int $cid): array {
-    return page_rows('SELECT en.id,s.name FROM enrollments en JOIN students s ON s.id=en.student_id WHERE en.class_id=? ORDER BY s.name,en.id',[$cid]);
+function roster_page(int $cid,int $max=50): array {
+    return page_rows('SELECT en.id,s.name FROM enrollments en JOIN students s ON s.id=en.student_id WHERE en.class_id=? ORDER BY s.name,en.id',[$cid],20,'p',$max);
 }
+function gradebook_page_cap(int $assessments): int { $limit=(int)ini_get('max_input_vars'); return $limit>0?max(1,min(50,intdiv(max(1,$limit-16),max(1,$assessments+1)))):50; }
 function editable_roster_ids(array $roster,array $locked): array {
     return array_values(array_map(fn($r)=>(int)$r['id'],array_filter($roster,fn($r)=>!isset($locked[$r['id']]))));
 }
