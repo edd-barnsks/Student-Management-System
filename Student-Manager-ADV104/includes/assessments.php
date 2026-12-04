@@ -16,9 +16,9 @@ function assessment_form_rows(string $category,array $saved,bool $posted): array
  return $saved?:[['title'=>'','earned'=>'','maximum'=>'']];
 }
 function period_status(?array $r): string {return !$r?'Not recorded':($r['locked_at']?'Submitted · locked':'Draft');}
-function assessment_editor(string $category,array $items): void { ?>
-<section class="assessment-group" data-assessment-group="<?=e($category)?>">
- <div class="assessment-heading"><h3><?=$category==='exam'?'Examinations':'Quizzes / activities'?></h3><span><?=$category==='exam'?'40%':'20%'?> weight</span></div>
+function assessment_editor(string $category,array $items,array $components=GRADE_COMPONENTS): void { ?>
+<section class="assessment-group" data-assessment-group="<?=e($category)?>" data-category-weight="<?=e($components[$category.'_score'][1])?>">
+ <div class="assessment-heading"><h3><?=$category==='exam'?'Examinations':'Quizzes / activities'?></h3><span><?=e($components[$category.'_score'][1])?>% weight</span></div>
  <div class="assessment-column-head" aria-hidden="true"><span>Assessment</span><span>Earned</span><span>Maximum</span><span></span></div>
  <div data-assessment-rows><?php foreach($items as $a):?>
   <div class="assessment-row">

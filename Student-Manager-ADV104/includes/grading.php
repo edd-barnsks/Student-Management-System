@@ -16,9 +16,9 @@ function grade_points(string $value, string $label): int {
     return (int)$parts[0]*100 + (int)str_pad($parts[1]??'',2,'0');
 }
 function grade_decimal(int $points): string { return sprintf('%d.%02d', intdiv($points,100), $points%100); }
-function compute_grade(array $values): array {
+function compute_grade(array $values, array $components=GRADE_COMPONENTS): array {
     $total=0; $scores=[];
-    foreach (GRADE_COMPONENTS as $key=>[$label,$weight]) {
+    foreach ($components as $key=>[$label,$weight]) {
         $points=grade_points(is_string($values[$key]??null)?$values[$key]:'',$label);
         $scores[$key]=grade_decimal($points); $total+=$points*$weight;
     }
