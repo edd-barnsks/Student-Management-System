@@ -22,6 +22,8 @@ or
 
 Use student_manager(final).sql or something like that forgot the name of file just look for (final)
 
+If that doesn't work use (use this if final does not work).sql 
+
 Double check database.php located in database/student_management_ws101.sql make sure Port DBname and password if set up if none then leave default settings
 
 go to http://localhost/Student-Manager-ADV104/
